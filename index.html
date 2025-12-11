@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>雋祐 & 泓卉的婚禮邀請</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- 全域質感設定 --- */
+        :root {
+            --bg-cream: #faf8f5; /* 米色背景 */
+            --text-dark: #5e5047; /* 暖灰文字 */
+            --accent-gold: #c2a792; /* 質感金 */
+        }
+        body {
+            font-family: 'Noto Serif TC', serif;
+            margin: 0; padding: 0; color: var(--text-dark);
+            line-height: 1.8; background-color: var(--bg-cream);
+            text-align: center; letter-spacing: 0.05em;
+        }
+        
+        .container { max-width: 800px; margin: 0 auto; padding: 40px 20px; }
+        h1 { font-size: 2.2em; font-weight: 700; margin: 0.5em 0; letter-spacing: 0.1em; }
+        h2 { font-size: 1.6em; color: var(--accent-gold); margin-top: 50px; margin-bottom: 30px; border-top: 1px solid #e0dcd5; padding-top: 50px; }
+        p { margin-bottom: 1.5em; font-size: 1.05em; }
+
+        /* --- 圖片與上傳框樣式 (重點修改) --- */
+        .photo-frame {
+            position: relative;
+            background-color: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin: 20px auto;
+            transition: transform 0.3s ease;
+        }
+        
+        /* 首頁大圖樣式 */
+        .hero-frame {
+            width: 100%;
+            max-width: 500px; /* 限制首頁圖不要大到嚇人 */
+            aspect-ratio: 3/4; /* 直式比例，適合婚紗照 */
+        }
+
+        /* 相簿格子樣式 */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        .gallery-frame {
+            width: 100%;
+            aspect-ratio: 1/1; /* 正方形格子，整齊好看 */
+        }
+
+        /* 圖片本體 */
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* 讓圖片填滿格子不變形 */
+            display: block;
+        }
+
+        /* --- 找不到圖片時顯示的上傳按鈕 --- */
+        .upload-placeholder {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            background-color: #f0f0f0;
+            color: #999;
+            border: 2px dashed #ccc;
+            box-sizing: border-box;
+            cursor: pointer;
+            z-index: 10;
+        }
+        .upload-placeholder span { font-size: 3em; margin-bottom: 10px; }
+        .upload-placeholder p { font-size: 0.8em; margin: 0; padding: 0 10px; }
+        .hidden-input { display: none; }
+
+        /* 詳細資訊與地圖按鈕 */
+        .map-btn {
+            display: inline-block; background-color: var(--accent-gold); color: white;
+            padding: 12px 30px; text-decoration: none; border-radius: 50px;
+            margin-top: 20px; font-weight: bold; letter-spacing: 0.1em;
+            box-shadow: 0 4px 10px rgba(194, 167, 146, 0.4);
+        }
+
+        /* 手機版 RWD */
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr; gap: 20px; }
+            .hero-frame { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p style="color: var(--accent-gold); font-weight: bold; margin-bottom: 0;">Wedding Invitation</p>
+        <h1>雋祐 & 泓卉</h1>
+        <p style="font-size: 0.9em; letter-spacing: 0.2em; margin-bottom: 30px;">我們要結婚了！</p>
+
+        <div class="photo-frame hero-frame">
+            <img id="img-1" src="./1.jpg" onerror="showUploader(this, '1.jpg')">
+            <label id="upload-1" class="upload-placeholder" style="display:none;">
+                <input type="file" class="hidden-input" accept="image/*" onchange="previewImage(this, 'img-1')">
+                <span>📷</span>
+                <p>點此選擇首頁照片<br>(預覽用)</p>
+            </label>
+        </div>
+
+        <h2>Our Story</h2>
+        <div style="max-width: 600px; margin: 0 auto;">
+            <p>國中時，我們是穿著制服的同班同學，<br>那時還不懂，未來的劇本裡會有彼此。</p>
+            <p>畢業後各自成長，直到 2022 年夏天，<br>命運讓我們再次有了交集。</p>
+            <p>今天，我們決定牽起彼此的手，<br>延續這份難得的緣分。</p>
+        </div>
+
+        <h2>Gallery</h2>
+        <div class="gallery-grid">
+            <div class="photo-frame gallery-frame">
+                <img id="img-2" src="./2.jpg" onerror="showUploader(this, '2.jpg')">
+                <label id="upload-2" class="upload-placeholder" style="display:none;">
+                    <input type="file" class="hidden-input" accept="image/*" onchange="previewImage(this, 'img-2')">
+                    <span>➕</span><p>上傳照片 2</p>
+                </label>
+            </div>
+            <div class="photo-frame gallery-frame">
+                <img id="img-3" src="./3.jpg" onerror="showUploader(this, '3.jpg')">
+                <label id="upload-3" class="upload-placeholder" style="display:none;">
+                    <input type="file" class="hidden-input" accept="image/*" onchange="previewImage(this, 'img-3')">
+                    <span>➕</span><p>上傳照片 3</p>
+                </label>
+            </div>
+            <div class="photo-frame gallery-frame">
+                <img id="img-4" src="./4.jpg" onerror="showUploader(this, '4.jpg')">
+                <label id="upload-4" class="upload-placeholder" style="display:none;">
+                    <input type="file" class="hidden-input" accept="image/*" onchange="previewImage(this, 'img-4')">
+                    <span>➕</span><p>上傳照片 4</p>
+                </label>
+            </div>
+        </div>
+
+        <h2>The Details</h2>
+        <div class="photo-frame hero-frame" style="height: 300px; aspect-ratio: auto;">
+             <img id="img-5" src="./5.jpg" onerror="showUploader(this, '5.jpg')">
+             <label id="upload-5" class="upload-placeholder" style="display:none;">
+                <input type="file" class="hidden-input" accept="image/*" onchange="previewImage(this, 'img-5')">
+                <span>📍</span><p>上傳結尾照片</p>
+            </label>
+        </div>
+
+        <p style="margin-top: 30px;">
+            <strong>2026 年 3 月 28 日 (六)</strong><br>
+            中午 12:00 入席｜12:30 開席
+        </p>
+        <p style="font-size: 1.2em; color: var(--accent-gold); font-weight: bold;">福爾摩沙遊艇酒店</p>
+        <p style="font-size: 0.9em; color: #888;">台南市安平區安平路988號</p>
+
+        <a href="https://goo.gl/maps/8Z7aZ9j8XqQ2" target="_blank" class="map-btn">開啟 Google Maps 導航</a>
+
+        <div style="margin-top: 50px; font-size: 0.8em; color: #ccc;">
+            2026.03.28 Junyou & Honghui Wedding
+        </div>
+    </div>
+
+    <script>
+        // 當圖片找不到時，顯示上傳按鈕，並嘗試找上一層資料夾
+        function showUploader(img, filename) {
+            // 1. 嘗試找上一層目錄 (解決 W 資料夾問題)
+            if (!img.dataset.retried) {
+                img.dataset.retried = true;
+                img.src = '../' + filename; // 往上一層找找看
+                return;
+            }
+            
+            // 2. 真的找不到，就隱藏圖片，顯示上傳按鈕
+            img.style.display = 'none';
+            // 找到對應的 label (上傳區) 並顯示
+            var uploadLabel = img.nextElementSibling;
+            if (uploadLabel) {
+                uploadLabel.style.display = 'flex';
+            }
+        }
+
+        // 當使用者選取照片後，立即顯示 (預覽功能)
+        function previewImage(input, imgId) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) {
+                    var img = document.getElementById(imgId);
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                    // 隱藏上傳按鈕
+                    input.parentElement.style.display = 'none';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
